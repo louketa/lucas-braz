@@ -30,12 +30,7 @@ const App3D = () => {
 
         <Chapter id="shotgun" n="01" kicker={t.shotgun.kicker} title={t.shotgun.title} desc={t.shotgun.desc}
           tags={['Blender', 'Python', 'Cycles', 'HDRI', 'Fotorrealismo']}>
-          <Reveal className="aspect-video overflow-hidden rounded-3xl ring-1 ring-primary-500/20 shadow-2xl shadow-black/60">
-            <AutoVideo src={MEDIA.shotgun.video} poster={MEDIA.shotgun.poster} className="w-full h-full" label={t.shotgun.video} />
-          </Reveal>
-          <div className="mt-5">
-            <ColorPicker />
-          </div>
+          <ColorPicker />
           <FadeUp className="mt-8 grid grid-cols-3 gap-4 sm:gap-8 max-w-3xl">
             {t.shotgun.stats.map(([v, l]) => (
               <div key={l}>
