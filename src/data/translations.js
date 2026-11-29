@@ -12,7 +12,7 @@ export const translations = {
     },
     promo3d: {
       title: 'Novo: portfólio 3D!',
-      desc: 'Mascote animado, carro em Blender e peças para impressão 3D.',
+      desc: 'Royal Enfield Shotgun 650 fotorrealista no Blender, mascote animado e peças para impressão 3D.',
       cta: 'Ver agora',
     },
     hero: {
@@ -182,7 +182,7 @@ export const translations = {
     },
     promo3d: {
       title: 'New: 3D portfolio!',
-      desc: 'Animated mascot, a car built in Blender and 3D-printable parts.',
+      desc: 'A photorealistic Royal Enfield Shotgun 650 in Blender, an animated mascot and 3D-printable parts.',
       cta: 'Take a look',
     },
     hero: {

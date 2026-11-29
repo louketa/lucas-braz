@@ -4,7 +4,7 @@
 set -euo pipefail
 SRC="${1:-/mnt/c/Users/blubs/OneDrive/Área de Trabalho/Portfolio_3D}"
 OUT="$(cd "$(dirname "$0")/.." && pwd)/public/3d"
-mkdir -p "$OUT"/{monza,pato,roqueiro,cenarios,models}
+mkdir -p "$OUT"/{shotgun,monza,pato,roqueiro,cenarios,models}
 
 img() { # origem destino largura
   ffmpeg -loglevel error -y -i "$1" -vf "scale='min($3,iw)':-2" -c:v libwebp -quality 82 "$2"
@@ -15,6 +15,11 @@ vid() { # origem destino altura-max crf [extra...]
     -pix_fmt yuv420p -movflags +faststart "$out"
 }
 poster() { ffmpeg -loglevel error -y -ss "$3" -i "$1" -frames:v 1 -vf "scale='min(1280,iw)':-2" -c:v libwebp -quality 80 "$2"; }
+
+S="$SRC/05_Royal_Enfield_Shotgun650"
+for f in "$S"/renders/*.png; do img "$f" "$OUT/shotgun/$(basename "${f%.png}").webp" 2000; done
+vid "$S/videos/shotgun650_orbita_1080p.mp4" "$OUT/shotgun/shotgun_orbit.mp4" 1080 27 -an
+poster "$OUT/shotgun/shotgun_orbit.mp4" "$OUT/shotgun/shotgun_orbit.webp" 0
 
 M="$SRC/01_Monza_Tubarao"
 for f in "$M"/renders/*.png; do img "$f" "$OUT/monza/$(basename "${f%.png}").webp" 1600; done

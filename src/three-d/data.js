@@ -24,8 +24,14 @@ const m = (f) => `/3d/monza/${f}.webp`;
 const p = (f) => `/3d/pato/${f}.webp`;
 const r = (f) => `/3d/roqueiro/${f}.webp`;
 const c = (f) => `/3d/cenarios/${f}.webp`;
+const s = (f) => `/3d/shotgun/${f}.webp`;
 
 export const MEDIA = {
+  shotgun: {
+    video: '/3d/shotgun/shotgun_orbit.mp4',
+    poster: s('shotgun_orbit'),
+    gallery: ['shotgun650_hero', 'shotgun650_lateral', 'shotgun650_tras34', 'shotgun650_motor'].map(s),
+  },
   monza: {
     video: '/3d/monza/monza_rua.mp4',
     poster: m('monza_rua'),
@@ -60,18 +66,27 @@ export const CLIPS = ['Idle', 'Walk', 'Celebrate', 'Thinking', 'HeadTurn', 'Hear
 
 export const T3D = {
   pt: {
-    nav: { home: 'Início', pato: 'Mascote', monza: 'Monza', moto: 'Moto', services: 'Serviços', contact: 'Contato' },
+    nav: { home: 'Início', shotgun: 'Shotgun 650', pato: 'Mascote', monza: 'Monza', moto: 'Moto', services: 'Serviços', contact: 'Contato' },
     loader: 'Lucas Moreira · 3D',
     hero: {
       kicker: 'Portfólio 3D · Lucas Moreira',
       words: ['Modelo,', 'animo', 'e', 'deixo', 'pronto', 'pra', 'imprimir.'],
-      sub: 'Mascotes, carros, cenas e peças para impressão 3D, feitos no Blender e em código. Do esboço ao arquivo final.',
+      sub: 'Motos e veículos fotorrealistas, mascotes, cenas e peças para impressão 3D, feitos no Blender e em código. Do esboço ao arquivo final.',
       cta: 'Pedir orçamento',
       scroll: 'rolar',
     },
     skills: ['Blender', 'Cycles', 'Modelagem', 'Rigging', 'Animação', 'Python no Blender', 'Three.js', 'Impressão 3D', 'Arquivos STL', 'Renderização', 'Iluminação', 'Remotion'],
+    shotgun: {
+      kicker: 'Destaque · Moto · Fotorrealismo',
+      title: 'Royal Enfield Shotgun 650',
+      desc: 'Modelada do zero no Blender com Python, peça por peça, a partir das medidas reais: entre-eixos de 1465 mm, cáster de 25,3°, rodas 18/17 e uma corrente com 112 elos de verdade. Renderizada em Cycles numa praça de Canary Wharf, em Londres, com a cidade refletida no cromo e na pintura.',
+      video: 'Volta de 360° em torno da Shotgun 650',
+      gallery: ['Frente três quartos', 'Perfil', 'Traseira três quartos', 'Close do motor bicilíndrico'],
+      stats: [['112', 'elos na corrente'], ['1465 mm', 'entre-eixos real'], ['100%', 'feita em código']],
+    },
+    archive: 'Arquivo',
     pato: {
-      kicker: 'Destaque · Personagem · 16 animações',
+      kicker: 'Personagem · 16 animações',
       title: 'Mascote do Pato Ensina',
       desc: 'O apresentador do canal Pato Ensina. Modelado, com esqueleto e animado no Blender via script Python: 16 animações, de andar e comemorar a olhos de coração e nocaute. Exportado em GLB, ele roda nos vídeos do canal e aqui mesmo, no seu navegador. Gira ele aí.',
       viewer: {
@@ -137,18 +152,27 @@ export const T3D = {
     zoom: 'Ampliar', close: 'Fechar', prev: 'Anterior', next: 'Próxima',
   },
   en: {
-    nav: { home: 'Home', pato: 'Mascot', monza: 'Monza', moto: 'Bike', services: 'Services', contact: 'Contact' },
+    nav: { home: 'Home', shotgun: 'Shotgun 650', pato: 'Mascot', monza: 'Monza', moto: 'Bike', services: 'Services', contact: 'Contact' },
     loader: 'Lucas Moreira · 3D',
     hero: {
       kicker: '3D Portfolio · Lucas Moreira',
       words: ['I', 'model,', 'animate', 'and', 'make', 'it', 'print-ready.'],
-      sub: 'Mascots, cars, scenes and 3D-printable parts, built in Blender and in code. From the first sketch to the final file.',
+      sub: 'Photorealistic bikes and vehicles, mascots, scenes and 3D-printable parts, built in Blender and in code. From the first sketch to the final file.',
       cta: 'Get a quote',
       scroll: 'scroll',
     },
     skills: ['Blender', 'Cycles', 'Modeling', 'Rigging', 'Animation', 'Blender Python', 'Three.js', '3D printing', 'STL files', 'Rendering', 'Lighting', 'Remotion'],
+    shotgun: {
+      kicker: 'Featured · Motorcycle · Photorealism',
+      title: 'Royal Enfield Shotgun 650',
+      desc: 'Modeled from scratch in Blender with Python, part by part, from the real dimensions: 1465 mm wheelbase, 25.3° rake, 18/17 wheels and a chain with 112 real links. Rendered in Cycles on a plaza in Canary Wharf, London, with the city reflected in the chrome and the paint.',
+      video: '360° turn around the Shotgun 650',
+      gallery: ['Front three quarters', 'Profile', 'Rear three quarters', 'Twin-cylinder engine close-up'],
+      stats: [['112', 'chain links'], ['1465 mm', 'real wheelbase'], ['100%', 'built in code']],
+    },
+    archive: 'Archive',
     pato: {
-      kicker: 'Featured · Character · 16 animations',
+      kicker: 'Character · 16 animations',
       title: 'The Pato Ensina mascot',
       desc: 'The host of the Pato Ensina channel. Modeled, rigged and animated in Blender with Python scripts: 16 animations, from walking and celebrating to heart eyes and knockout. Exported as GLB, it runs in the channel\'s videos and right here in your browser. Give it a spin.',
       viewer: {

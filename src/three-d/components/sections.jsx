@@ -48,7 +48,7 @@ export const Hero = () => {
   return (
     <section ref={ref} className="relative h-[100svh] min-h-[600px] overflow-hidden">
       <motion.div className="absolute inset-0" style={{ scale }}>
-        <video src={MEDIA.monza.video} poster={MEDIA.monza.poster} autoPlay muted loop playsInline className="w-full h-full object-cover" />
+        <video src={MEDIA.shotgun.video} poster={MEDIA.shotgun.poster} autoPlay muted loop playsInline className="w-full h-full object-cover" />
       </motion.div>
       <div className="absolute inset-0 bg-gradient-to-b from-dark-500/60 via-dark-500/30 to-dark-500" />
       <div className="absolute inset-0 bg-gradient-to-r from-dark-500/85 via-transparent to-transparent" />
