@@ -48,7 +48,7 @@ const Clip = ({ id, label }) => {
   );
 };
 
-const ARTS = ['art-logo', 'art-cyber', 'art-limpeza'];
+const ARTS = ['art-logo', 'art-limpeza'];
 
 const Mascot = ({ t }) => {
   const base = import.meta.env.BASE_URL;
@@ -56,17 +56,17 @@ const Mascot = ({ t }) => {
     <div className="pt-8 border-t border-primary-500/15">
       <p className="font-mono text-[11px] uppercase tracking-widest text-primary-300/50 mb-2">{t.mascot.label}</p>
       <p className="text-primary-200/80 mb-5 max-w-3xl">{t.mascot.desc}</p>
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        {['anim-aponta', 'anim-joinha', 'anim-oficina', 'anim-limpeza'].map((id, i) => (
+      <div className="grid grid-cols-3 gap-4">
+        {['anim-aponta', 'anim-joinha', 'anim-limpeza'].map((id, i) => (
           <Clip key={id} id={id} label={t.mascot.clips[i]} />
         ))}
       </div>
       <p className="mt-4 inline-flex items-center gap-2 text-xs font-mono text-primary-300/60">
         <Cpu className="w-4 h-4 text-accent-400" /> {t.mascot.hw}
       </p>
-      <div className="mt-8 grid grid-cols-3 lg:grid-cols-6 gap-4">
+      <div className="mt-8 grid grid-cols-2 lg:grid-cols-5 gap-4">
         <a href={`${base}facilita/art-ficha.webp`} target="_blank" rel="noopener noreferrer"
-          className="col-span-3 rounded-xl overflow-hidden border border-primary-500/25 hover:border-primary-400/60 transition-colors">
+          className="col-span-2 lg:col-span-3 rounded-xl overflow-hidden border border-primary-500/25 hover:border-primary-400/60 transition-colors">
           <img src={`${base}facilita/art-ficha.webp`} alt={t.mascot.sheet} loading="lazy" className="w-full h-full object-cover" />
         </a>
         {ARTS.map((a, i) => (
