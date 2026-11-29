@@ -41,7 +41,7 @@ const Hero = () => {
   const { openMatrix } = useTerminal();
 
   return (
-    <section className="min-h-screen flex flex-col justify-center items-center text-center p-8 relative overflow-hidden bg-dark-500">
+    <section id="profile" className="min-h-screen flex flex-col justify-center items-center text-center p-8 relative overflow-hidden bg-dark-500">
       <TypingBackground />
       <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/30 via-teal-900/20 to-cyan-900/20 -z-10" />
       
@@ -106,6 +106,12 @@ const Hero = () => {
             className="px-8 py-3 border border-primary-500/40 hover:border-primary-400 text-primary-100 rounded-full font-medium transition-all bg-transparent hover:bg-primary-500/10 shadow-none"
           >
             {translations.hero.contactBtn}
+          </a>
+          <a
+            href="/3d/"
+            className="px-8 py-3 border border-accent-500/50 hover:border-accent-400 text-primary-100 rounded-full font-medium transition-all hover:bg-accent-500/10"
+          >
+            {translations.promo3d.title}
           </a>
           {/* <a 
             href={`${import.meta.env.BASE_URL}cv-lucas-2026.pdf`}

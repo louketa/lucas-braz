@@ -1,5 +1,7 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import ProfileCard from './components/ProfileCard';
+import AutomationDemo from './components/AutomationDemo';
 import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
@@ -7,8 +9,6 @@ import Experience from './components/Experience';
 import Education from './components/Education';
 import Contact from './components/Contact';
 import BackgroundAnimation from './components/BackgroundAnimation';
-import LanguageTooltip from './components/LanguageTooltip';
-import ThreeDPromo from './components/ThreeDPromo';
 import FloatingTerminal from './components/FloatingTerminal';
 import { TerminalProvider } from './context/TerminalContext';
 import useKonamiCode from './hooks/useKonamiCode';
@@ -25,10 +25,10 @@ function App() {
         <ScrollProgress />
         <BackgroundAnimation />
         <Navbar />
-        <LanguageTooltip />
-        <ThreeDPromo />
         <FloatingTerminal />
+        <ProfileCard />
         <main className="relative z-10">
+          <AutomationDemo />
           <Hero />
           <About />
           <Skills />
