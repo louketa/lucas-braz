@@ -6,7 +6,6 @@ import { useLanguage } from '../context/LanguageContext';
 // Cores fixas (WhatsApp / Excel): a demo nao segue o tema do site
 const copy = {
   pt: {
-    tag: 'Demonstração · negócio fictício',
     title: 'Seu WhatsApp anota o pedido enquanto você trabalha',
     sub: 'O cliente manda mensagem, o robô responde e o pedido cai na planilha e o aviso chega no seu e-mail. Sem copiar nada na mão.',
     shop: 'Doces da Ana',
@@ -41,7 +40,6 @@ const copy = {
     msg: 'Oi Lucas! Vi a demonstração no site e quero uma automação no meu negócio.',
   },
   en: {
-    tag: 'Demo · fictional business',
     title: 'Your WhatsApp takes the order while you work',
     sub: 'The customer texts, the bot replies and the order lands in your spreadsheet and you get an email. Nothing copied by hand.',
     shop: "Ana's Sweets",
@@ -139,8 +137,7 @@ const AutomationDemo = () => {
     <section id="automation" className="min-h-screen pt-20 pb-24 px-6" ref={ref}>
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-6">
-          <span className="font-mono text-xs text-[#25d366] border border-[#25d366]/40 rounded-full px-3 py-1">{c.tag}</span>
-          <h1 className="text-3xl md:text-4xl font-bold text-white mt-3 mb-2">{c.title}</h1>
+          <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">{c.title}</h1>
           <p className="text-gray-300 max-w-2xl mx-auto">{c.sub}</p>
         </div>
 
