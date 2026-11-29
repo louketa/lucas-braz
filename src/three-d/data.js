@@ -79,12 +79,11 @@ export const T3D = {
     shotgun: {
       kicker: 'Destaque · Moto · Fotorrealismo',
       title: 'Royal Enfield Shotgun 650',
-      desc: 'Modelada do zero no Blender com Python, peça por peça, a partir das medidas reais: entre-eixos de 1465 mm, cáster de 25,3°, rodas 18/17 e uma corrente com 112 elos de verdade. Renderizada em Cycles numa praça de Canary Wharf, em Londres, com a cidade refletida no cromo e na pintura.',
+      desc: 'Modelada no Blender, peça por peça, a partir das medidas reais: entre-eixos de 1465 mm, cáster de 25,3°, rodas 18/17 e uma corrente com 112 elos de verdade. Renderizada em Cycles numa praça de Canary Wharf, em Londres, com a cidade refletida no cromo e na pintura.',
       video: 'Volta de 360° em torno da Shotgun 650',
       gallery: ['Frente três quartos', 'Perfil', 'Traseira três quartos', 'Close do motor bicilíndrico'],
       stats: [['112', 'elos na corrente'], ['1465 mm', 'entre-eixos real'], ['100%', 'feita em código']],
     },
-    archive: 'Arquivo',
     pato: {
       kicker: 'Personagem · 16 animações',
       title: 'Mascote do Pato Ensina',
@@ -165,12 +164,11 @@ export const T3D = {
     shotgun: {
       kicker: 'Featured · Motorcycle · Photorealism',
       title: 'Royal Enfield Shotgun 650',
-      desc: 'Modeled from scratch in Blender with Python, part by part, from the real dimensions: 1465 mm wheelbase, 25.3° rake, 18/17 wheels and a chain with 112 real links. Rendered in Cycles on a plaza in Canary Wharf, London, with the city reflected in the chrome and the paint.',
+      desc: 'Modeled in Blender, part by part, from the real dimensions: 1465 mm wheelbase, 25.3° rake, 18/17 wheels and a chain with 112 real links. Rendered in Cycles on a plaza in Canary Wharf, London, with the city reflected in the chrome and the paint.',
       video: '360° turn around the Shotgun 650',
       gallery: ['Front three quarters', 'Profile', 'Rear three quarters', 'Twin-cylinder engine close-up'],
       stats: [['112', 'chain links'], ['1465 mm', 'real wheelbase'], ['100%', 'built in code']],
     },
-    archive: 'Archive',
     pato: {
       kicker: 'Character · 16 animations',
       title: 'The Pato Ensina mascot',

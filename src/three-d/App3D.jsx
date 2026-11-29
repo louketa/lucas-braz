@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { MEDIA, zip } from './data';
 import { useT3D } from './useT3D';
@@ -7,30 +6,6 @@ import { Contact, Footer, Hero, HorizontalStrip, Loader, Marquee, Services, Soci
 import DuckViewer from './components/DuckViewer';
 import Navbar from '../components/Navbar';
 import ScrollProgress from '../components/ScrollProgress';
-
-// Trabalho antigo guardado: fica recolhido no fim da pagina, sem link no menu.
-const Archive = ({ t }) => {
-  const [open, setOpen] = useState(false);
-  return (
-    <section id="arquivo" className="px-5 sm:px-10 pb-10">
-      <div className="max-w-7xl mx-auto">
-        <button
-          onClick={() => setOpen(!open)}
-          className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary-100/25 hover:text-primary-300 transition-colors"
-          aria-expanded={open}
-        >
-          {open ? '−' : '+'} {t.archive}
-        </button>
-        {open && (
-          <div className="mt-6">
-            <p className="font-mono text-xs text-primary-300/70">{t.monza.title} · {t.monza.kicker}</p>
-            <Gallery group="monza" items={zip(MEDIA.monza.gallery, t.monza.gallery)} className="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-3" itemClass="aspect-[16/10]" />
-          </div>
-        )}
-      </div>
-    </section>
-  );
-};
 
 const App3D = () => {
   const t = useT3D();
@@ -124,10 +99,16 @@ const App3D = () => {
           <Gallery group="cenarios" items={zip(MEDIA.cenarios, t.cenarios.gallery)} className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-5" itemClass="aspect-[9/14]" />
         </Chapter>
 
-        <Archive t={t} />
-
         <Services />
         <Contact />
+
+        <Chapter id="monza" n="05" kicker={t.monza.kicker} title={t.monza.title} desc={t.monza.desc}
+          tags={['Blender', 'Cycles', 'HDRI', 'Animação de câmera']}>
+          <Reveal className="aspect-video overflow-hidden rounded-3xl">
+            <AutoVideo src={MEDIA.monza.video} poster={MEDIA.monza.poster} className="w-full h-full" label={t.monza.video} />
+          </Reveal>
+          <Gallery group="monza" items={zip(MEDIA.monza.gallery, t.monza.gallery)} className="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5" itemClass="aspect-[16/10]" />
+        </Chapter>
       </main>
       <Footer />
     </div>
