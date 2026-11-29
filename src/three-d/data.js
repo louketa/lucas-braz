@@ -77,11 +77,11 @@ export const T3D = {
     hero: {
       kicker: 'Portfólio 3D · Lucas Moreira',
       words: ['Modelo,', 'animo', 'e', 'deixo', 'pronto', 'pra', 'imprimir.'],
-      sub: 'Motos e veículos fotorrealistas, mascotes, cenas e peças para impressão 3D, feitos no Blender e em código. Do esboço ao arquivo final.',
+      sub: 'Motos e veículos fotorrealistas, mascotes, cenas e peças para impressão 3D, feitos no Blender. Do esboço ao arquivo final.',
       cta: 'Pedir orçamento',
       scroll: 'rolar',
     },
-    skills: ['Blender', 'Cycles', 'Modelagem', 'Rigging', 'Animação', 'Python no Blender', 'Three.js', 'Impressão 3D', 'Arquivos STL', 'Renderização', 'Iluminação', 'Remotion'],
+    skills: ['Blender', 'Cycles', 'Modelagem', 'Rigging', 'Animação', 'Three.js', 'Impressão 3D', 'Arquivos STL', 'Renderização', 'Iluminação', 'Remotion'],
     shotgun: {
       kicker: 'Destaque · Moto · Fotorrealismo',
       title: 'Royal Enfield Shotgun 650',
@@ -90,12 +90,12 @@ export const T3D = {
       gallery: ['Frente três quartos', 'Perfil', 'Traseira três quartos', 'Close do motor bicilíndrico'],
       pick: 'Escolha a cor',
       colors: ['Azul Plasma', 'Branco Stencil', 'Verde Drill', 'Cinza Sheetmetal', 'Vermelho Cereja', 'Preto Fosco', 'Verde Inglês', 'Laranja Queimado'],
-      stats: [['112', 'elos na corrente'], ['1465 mm', 'entre-eixos real'], ['100%', 'feita em código']],
+      stats: [['112', 'elos na corrente'], ['1465 mm', 'entre-eixos real']],
     },
     pato: {
       kicker: 'Personagem · 16 animações',
       title: 'Mascote do Pato Ensina',
-      desc: 'O apresentador do canal Pato Ensina. Modelado, com esqueleto e animado no Blender via script Python: 16 animações, de andar e comemorar a olhos de coração e nocaute. Exportado em GLB, ele roda nos vídeos do canal e aqui mesmo, no seu navegador. Gira ele aí.',
+      desc: 'O apresentador do canal Pato Ensina. Modelado, com esqueleto e animado no Blender: 16 animações, de andar e comemorar a olhos de coração e nocaute. Exportado em GLB, ele roda nos vídeos do canal e aqui mesmo, no seu navegador. Gira ele aí.',
       viewer: {
         models: { cabelo: 'Com cabelo', base: 'Sem cabelo' },
         pick: 'Clique numa animação',
@@ -164,11 +164,11 @@ export const T3D = {
     hero: {
       kicker: '3D Portfolio · Lucas Moreira',
       words: ['I', 'model,', 'animate', 'and', 'make', 'it', 'print-ready.'],
-      sub: 'Photorealistic bikes and vehicles, mascots, scenes and 3D-printable parts, built in Blender and in code. From the first sketch to the final file.',
+      sub: 'Photorealistic bikes and vehicles, mascots, scenes and 3D-printable parts, built in Blender. From the first sketch to the final file.',
       cta: 'Get a quote',
       scroll: 'scroll',
     },
-    skills: ['Blender', 'Cycles', 'Modeling', 'Rigging', 'Animation', 'Blender Python', 'Three.js', '3D printing', 'STL files', 'Rendering', 'Lighting', 'Remotion'],
+    skills: ['Blender', 'Cycles', 'Modeling', 'Rigging', 'Animation', 'Three.js', '3D printing', 'STL files', 'Rendering', 'Lighting', 'Remotion'],
     shotgun: {
       kicker: 'Featured · Motorcycle · Photorealism',
       title: 'Royal Enfield Shotgun 650',
@@ -177,12 +177,12 @@ export const T3D = {
       gallery: ['Front three quarters', 'Profile', 'Rear three quarters', 'Twin-cylinder engine close-up'],
       pick: 'Pick a color',
       colors: ['Plasma Blue', 'Stencil White', 'Drill Green', 'Sheetmetal Grey', 'Cherry Red', 'Matte Black', 'British Green', 'Burnt Orange'],
-      stats: [['112', 'chain links'], ['1465 mm', 'real wheelbase'], ['100%', 'built in code']],
+      stats: [['112', 'chain links'], ['1465 mm', 'real wheelbase']],
     },
     pato: {
       kicker: 'Character · 16 animations',
       title: 'The Pato Ensina mascot',
-      desc: 'The host of the Pato Ensina channel. Modeled, rigged and animated in Blender with Python scripts: 16 animations, from walking and celebrating to heart eyes and knockout. Exported as GLB, it runs in the channel\'s videos and right here in your browser. Give it a spin.',
+      desc: 'The host of the Pato Ensina channel. Modeled, rigged and animated in Blender: 16 animations, from walking and celebrating to heart eyes and knockout. Exported as GLB, it runs in the channel\'s videos and right here in your browser. Give it a spin.',
       viewer: {
         models: { cabelo: 'With hair', base: 'No hair' },
         pick: 'Click an animation',

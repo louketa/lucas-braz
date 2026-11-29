@@ -29,9 +29,9 @@ const App3D = () => {
         <Marquee />
 
         <Chapter id="shotgun" n="01" kicker={t.shotgun.kicker} title={t.shotgun.title} desc={t.shotgun.desc}
-          tags={['Blender', 'Python', 'Cycles', 'HDRI', 'Fotorrealismo']}>
+          tags={['Blender', 'Cycles', 'HDRI', 'Fotorrealismo']}>
           <ColorPicker />
-          <FadeUp className="mt-8 grid grid-cols-3 gap-4 sm:gap-8 max-w-3xl">
+          <FadeUp className="mt-8 grid grid-cols-2 gap-4 sm:gap-8 max-w-2xl">
             {t.shotgun.stats.map(([v, l]) => (
               <div key={l}>
                 <p className="text-3xl sm:text-5xl font-black text-sun leading-none">{v}</p>
@@ -43,7 +43,7 @@ const App3D = () => {
         </Chapter>
 
         <Chapter id="pato" n="02" kicker={t.pato.kicker} title={t.pato.title} desc={t.pato.desc}
-          tags={['Blender', 'Python', 'Rigging', 'GLB', 'Three.js']}>
+          tags={['Blender', 'Rigging', 'GLB', 'Three.js']}>
           <FadeUp className="-mt-4 mb-10 sm:mb-12 flex flex-col sm:flex-row sm:items-center gap-4">
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-primary-400 shrink-0">{t.pato.follow}</span>
             <SocialButtons />
