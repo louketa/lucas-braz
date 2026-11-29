@@ -75,7 +75,7 @@ const Contact = () => {
           <div className="flex flex-col md:flex-row items-center justify-center gap-8">
             <div className="flex gap-4">
               <a 
-                href="https://github.com/Brazlucas" 
+                href="https://github.com/louketa" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="p-3 bg-dark-100 rounded-full hover:bg-dark-50 transition-colors text-white"

@@ -1,37 +1,37 @@
 /** @type {import('tailwindcss').Config} */
+
+// Escalas lidas de variáveis CSS (ver src/lib/theme.js): trocar de tema
+// repinta o site inteiro sem recompilar nada.
+const scale = (name) =>
+  Object.fromEntries(
+    [50, 100, 200, 300, 400, 500, 600, 700, 800, 900].map((s) => [
+      s,
+      `rgb(var(--${name}-${s}) / <alpha-value>)`,
+    ])
+  );
+
 export default {
   content: [
     "./index.html",
+    "./3d/index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+      },
       colors: {
-        'primary': {
-          50: '#ecfdf5',
-          100: '#d1fae5',
-          200: '#a7f3d0',
-          300: '#6ee7b7',
-          400: '#4ade80',
-          500: '#22c55e',
-          600: '#16a34a',
-          700: '#15803d',
-          800: '#166534',
-          900: '#14532d',
-        },
-        'accent': {
-          50: '#f0fdfa',
-          100: '#ccfbf1',
-          200: '#99f6e4',
-          300: '#5eead4',
-          400: '#2dd4bf',
-          500: '#14b8a6',
-          600: '#0d9488',
-          700: '#0f766e',
-          800: '#115e59',
-          900: '#134e4a',
-        },
-        'highlight': {
+        primary: scale('primary'),
+        accent: scale('accent'),
+        dark: scale('dark'),
+        // classes antigas (emerald/teal/cyan/green) seguem o tema ativo
+        emerald: scale('primary'),
+        green: scale('primary'),
+        teal: scale('accent'),
+        cyan: scale('accent'),
+        highlight: {
           50: '#fefce8',
           100: '#fef9c3',
           200: '#fef08a',
@@ -43,18 +43,22 @@ export default {
           800: '#854d0e',
           900: '#713f12',
         },
-        'dark': {
-          50: '#0f2f2a',
-          100: '#0d2621',
-          200: '#0a1f1c',
-          300: '#081916',
-          400: '#061411',
-          500: '#04100d',
-          600: '#020c09',
-          700: '#010806',
-          800: '#000503',
-          900: '#000201',
+      },
+      keyframes: {
+        flow: {
+          '0%': { strokeDashoffset: '24' },
+          '100%': { strokeDashoffset: '0' },
         },
+        blink: { '50%': { opacity: '0' } },
+        floaty: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-10px)' },
+        },
+      },
+      animation: {
+        flow: 'flow 1s linear infinite',
+        blink: 'blink 1s steps(1) infinite',
+        floaty: 'floaty 6s ease-in-out infinite',
       },
     },
   },

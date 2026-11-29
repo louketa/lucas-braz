@@ -1,9 +1,40 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowDown, X, Terminal, Cpu, Palette, Layers, Code } from 'lucide-react';
 import TypingBackground from './TypingBackground';
 import { useLanguage } from '../context/LanguageContext';
 import { useTerminal } from '../context/TerminalContext';
+
+const NowBuilding = ({ label, items }) => {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setI((n) => (n + 1) % items.length), 3200);
+    return () => clearInterval(id);
+  }, [items.length]);
+  return (
+    <div className="mt-8 inline-flex items-center gap-3 px-4 py-2 rounded-full border border-primary-500/20 bg-dark-400/60 backdrop-blur-sm font-mono text-xs sm:text-sm relative z-10 max-w-full">
+      <span className="flex items-center gap-2 text-primary-400 shrink-0">
+        <span className="relative flex h-2 w-2">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-400 opacity-60" />
+          <span className="relative inline-flex rounded-full h-2 w-2 bg-primary-400" />
+        </span>
+        {label}
+      </span>
+      <AnimatePresence mode="wait">
+        <motion.span
+          key={i}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.25 }}
+          className="text-primary-100 truncate"
+        >
+          {items[i]}
+        </motion.span>
+      </AnimatePresence>
+    </div>
+  );
+};
 
 const Hero = () => {
   const { translations, language } = useLanguage();
@@ -21,7 +52,7 @@ const Hero = () => {
         className="mb-4 relative z-10"
       >
         <h1 className="text-5xl md:text-7xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary-400 via-accent-400 to-emerald-400 mb-4">
-          Lucas Braz
+          Lucas Moreira
         </h1>
         <h2 className="text-2xl md:text-3xl text-primary-100 font-semibold">
           {translations.hero.role}
@@ -38,6 +69,8 @@ const Hero = () => {
       >
         {translations.hero.description}
       </motion.p>
+
+      <NowBuilding label={translations.hero.nowLabel} items={translations.hero.now} />
 
       <div className="h-32 flex items-center justify-center my-4 relative z-20">
         <motion.button
@@ -62,9 +95,15 @@ const Hero = () => {
         className="mt-12 relative z-10"
       >
         <div className="flex flex-col md:flex-row gap-4 justify-center">
+          <a
+            href="#projects"
+            className="px-8 py-3 bg-primary-500 hover:bg-primary-400 text-dark-600 rounded-full font-semibold transition-all shadow-lg shadow-primary-500/40"
+          >
+            {translations.hero.viewProjects}
+          </a>
           <a 
             href="#contact"
-            className="px-8 py-3 bg-primary-500 hover:bg-primary-600 text-white rounded-full font-medium transition-all shadow-lg shadow-primary-500/40 hover:shadow-accent-500/40"
+            className="px-8 py-3 border border-primary-500/40 hover:border-primary-400 text-primary-100 rounded-full font-medium transition-all bg-transparent hover:bg-primary-500/10 shadow-none"
           >
             {translations.hero.contactBtn}
           </a>
@@ -123,6 +162,24 @@ const Hero = () => {
           x: { duration: 1 },
           y: { duration: 5, repeat: Infinity, ease: "easeInOut" },
           rotate: { duration: 6, repeat: Infinity, ease: "easeInOut" }
+        }}
+      />
+      <motion.img
+        src={`${import.meta.env.BASE_URL}images/rust-logo.svg`}
+        alt="Rust"
+        className="absolute right-5 top-24 md:right-24 md:top-36 w-20 h-20 md:w-28 md:h-28 object-contain opacity-60 hover:opacity-90 transition-opacity duration-300 drop-shadow-[0_0_22px_rgba(244,102,35,0.5)]"
+        initial={{ opacity: 0, x: 50 }}
+        animate={{
+          opacity: 0.6,
+          x: 0,
+          y: [0, -12, 0],
+          rotate: [0, 360],
+        }}
+        transition={{
+          opacity: { duration: 1 },
+          x: { duration: 1 },
+          y: { duration: 4.5, repeat: Infinity, ease: "easeInOut" },
+          rotate: { duration: 24, repeat: Infinity, ease: "linear" }
         }}
       />
     </section>

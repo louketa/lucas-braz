@@ -1,3 +1,4 @@
+import { themeColor } from '../lib/theme';
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
@@ -29,10 +30,10 @@ const MatrixRain = ({ isActive }) => {
     }
     
     const draw = () => {
-      ctx.fillStyle = 'rgba(4, 16, 13, 0.05)';
+      ctx.fillStyle = themeColor('--dark-500', 0.05);
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       
-      ctx.fillStyle = '#0F9';
+      ctx.fillStyle = themeColor('--accent-400');
       ctx.font = fontSize + 'px monospace';
       
       for (let i = 0; i < rainDrops.length; i++) {

@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import { Gamepad2, Cpu, Monitor } from 'lucide-react';
+import { Gamepad2, Cpu, Monitor, MonitorCog } from 'lucide-react';
+import { PC_SPECS } from '../data/pc';
 import { useLanguage } from '../context/LanguageContext';
 
 const About = () => {
@@ -27,7 +28,7 @@ const About = () => {
             <div className="absolute -inset-1 bg-gradient-to-r from-primary-600 via-accent-500 to-emerald-600 rounded-2xl blur opacity-25 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
             <img 
               src={`${import.meta.env.BASE_URL}images/lucas-kid.png`}
-              alt="Lucas Braz" 
+              alt="Lucas Moreira" 
               className="relative w-full aspect-square object-cover rounded-2xl shadow-2xl border-2 border-dark-200/50"
             />
           </div>
@@ -49,6 +50,21 @@ const About = () => {
               </div>
             </div>
           </div>
+          {/* Setup Card */}
+          <div className="bg-dark-200/50 p-4 rounded-xl border border-dark-100">
+            <h3 className="text-white font-semibold mb-3 flex items-center gap-2">
+              <MonitorCog className="w-5 h-5 text-accent-400" /> {translations.about.setupTitle}
+            </h3>
+            <ul className="space-y-1.5 text-sm font-mono">
+              {PC_SPECS.map(([k, v]) => (
+                <li key={k} className="flex justify-between gap-3">
+                  <span className="text-primary-300/60">{k}</span>
+                  <span className="text-primary-100 text-right">{v}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-xs text-primary-200/60">{translations.about.setupNote}</p>
+          </div>
         </motion.div>
 
         {/* Content Column */}
@@ -65,7 +81,7 @@ const About = () => {
             {translations.about.description2}
           </p>
 
-          <div className="grid md:grid-cols-2 gap-6 my-8">
+          <div className="grid md:grid-cols-3 gap-6 my-8">
             <div id="backend-section" className="bg-dark-200/30 p-5 rounded-xl border-l-4 border-primary-500 scroll-mt-24">
               <h4 className="text-white font-bold mb-2">{translations.about.backendTitle}</h4>
               <p className="text-sm text-primary-200/70">
@@ -76,6 +92,16 @@ const About = () => {
               <h4 className="text-white font-bold mb-2">{translations.about.frontendTitle}</h4>
               <p className="text-sm text-primary-200/70">
                 {translations.about.frontendDesc}
+              </p>
+            </div>
+            <div id="rust-section" className="relative overflow-hidden bg-dark-200/30 p-5 rounded-xl border-l-4 border-orange-500 scroll-mt-24">
+              <img src={`${import.meta.env.BASE_URL}images/rust-logo.svg`} alt="" aria-hidden className="absolute -right-4 -bottom-4 w-24 h-24 opacity-10" />
+              <h4 className="text-white font-bold mb-2 flex items-center gap-2">
+                <img src={`${import.meta.env.BASE_URL}images/rust-logo.svg`} alt="" aria-hidden className="w-5 h-5" />
+                {translations.about.rustTitle}
+              </h4>
+              <p className="relative text-sm text-primary-200/70">
+                {translations.about.rustDesc}
               </p>
             </div>
           </div>

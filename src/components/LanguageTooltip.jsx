@@ -190,8 +190,8 @@ const LanguageTooltip = () => {
                   />
                   <defs>
                     <linearGradient id="gradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stopColor="#2dd4bf" />
-                      <stop offset="100%" stopColor="#22c55e" />
+                      <stop offset="0%" style={{ stopColor: 'rgb(var(--accent-400))' }} />
+                      <stop offset="100%" style={{ stopColor: 'rgb(var(--primary-500))' }} />
                     </linearGradient>
                   </defs>
                 </svg>

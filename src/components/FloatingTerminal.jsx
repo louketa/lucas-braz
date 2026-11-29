@@ -1,7 +1,9 @@
+import { themeColor } from '../lib/theme';
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
 import { useTerminal } from '../context/TerminalContext';
+import { useTheme } from '../context/ThemeContext';
 import { Lock, Unlock, Maximize2, Minimize2, X, Terminal as TerminalIcon } from 'lucide-react';
 import SnakeGame from './terminal/SnakeGame';
 
@@ -31,10 +33,10 @@ const MatrixRain = ({ isActive }) => {
     }
     
     const draw = () => {
-      ctx.fillStyle = 'rgba(4, 16, 13, 0.05)';
+      ctx.fillStyle = themeColor('--dark-500', 0.05);
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       
-      ctx.fillStyle = '#0F9';
+      ctx.fillStyle = themeColor('--accent-400');
       ctx.font = fontSize + 'px monospace';
       
       for (let i = 0; i < rainDrops.length; i++) {
@@ -114,6 +116,7 @@ const AnimatedCat = () => {
 
 const FloatingTerminal = () => {
   const { translations, language } = useLanguage();
+  const { theme, setTheme, themes } = useTheme();
   const { isTerminalOpen, setIsTerminalOpen, showMatrix, setShowMatrix, closeMatrix, openMatrix, openTerminal } = useTerminal();
   const [isExpanded, setIsExpanded] = useState(false);
   const [terminalInput, setTerminalInput] = useState('');
@@ -134,7 +137,7 @@ const FloatingTerminal = () => {
   const renderTextWithHighlight = (text) => {
     if (!text || typeof text !== 'string') return text;
     
-    const keywords = ['help', 'skills', 'unlock', 'matrix', 'clear', 'cat', 'whois', 'snake'];
+    const keywords = ['help', 'skills', 'unlock', 'matrix', 'clear', 'cat', 'whois', 'snake', 'projects', 'theme'];
     
     // Regex para encontrar palavras reservadas (case insensitive)
     // Inclui tratamento especial para "sudo rm -rf /" fora do padrão de word boundary tradicional para barra
@@ -189,6 +192,8 @@ const FloatingTerminal = () => {
         '  snake     - Jogue o clássico Snake',
         '  cat       - ???',
         '  whois     - Dossiê do Lucas',
+        '  projects  - Lista o que eu construí',
+        '  theme     - Troca o tema do site (theme <nome>)',
         '  clear     - Limpa o histórico do terminal',
         '',
         '💡 Dica: Clique nos botões abaixo para executar rapidamente!'
@@ -205,6 +210,8 @@ const FloatingTerminal = () => {
         '  snake     - Play classic Snake game',
         '  cat       - ???',
         '  whois     - Lucas\' dossier',
+        '  projects  - Lists what I built',
+        '  theme     - Switch the site theme (theme <name>)',
         '  clear     - Clear terminal history',
         '',
         '💡 Tip: Click the buttons below for quick execution!'
@@ -347,13 +354,35 @@ const FloatingTerminal = () => {
         ]);
       }, 2000);
 
+    } else if (command === 'projects' || command === 'ls') {
+      const pt = language === 'pt';
+      [
+        pt ? 'regolith   painel em Rust: TUI + GUI no mesmo núcleo' : 'regolith   Rust dashboard: TUI + GUI on one core',
+        pt ? 're-motion   fábrica de reels por código (Remotion)' : 're-motion   reels factory as code (Remotion)',
+        pt ? 'facilita    vitrine de ofertas + bots (Laravel/Vue)' : 'facilita    deals storefront + bots (Laravel/Vue)',
+        pt ? '→ abrindo a seção de projetos...' : '→ opening the projects section...',
+      ].forEach((text) => newHistory.push({ type: 'output', text }));
+      setTerminalHistory(newHistory);
+      setTimeout(() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }), 400);
+    } else if (command === 'theme' || command.startsWith('theme ')) {
+      const wanted = command.slice(5).trim();
+      const names = Object.keys(themes);
+      if (!wanted) {
+        newHistory.push({ type: 'output', text: `${language === 'pt' ? 'tema atual' : 'current theme'}: ${theme}` });
+        newHistory.push({ type: 'output', text: `${language === 'pt' ? 'disponíveis' : 'available'}: ${names.join(', ')}` });
+      } else if (setTheme(wanted)) {
+        newHistory.push({ type: 'success', text: `✓ theme → ${wanted}` });
+      } else {
+        newHistory.push({ type: 'error', text: `${language === 'pt' ? 'tema desconhecido' : 'unknown theme'}: ${wanted}. ${names.join(', ')}` });
+      }
+      setTerminalHistory(newHistory);
     } else if (command === 'whois') {
       const dossier = language === 'pt' ? [
         '╔══════════════════════════════════════════════════════════╗',
         '║                 DOSSIÊ DO OPERADOR                       ║',
         '╚══════════════════════════════════════════════════════════╝',
         '',
-        '  NOME:       Lucas Braz',
+        '  NOME:       Lucas Moreira',
         '  CODINOME:   Full Stack Developer',
         '  LOCAL:      Brasil (Base de Operações)',
         '  STATUS:     Disponível para Missões',
@@ -367,7 +396,7 @@ const FloatingTerminal = () => {
         '║                 OPERATOR DOSSIER                         ║',
         '╚══════════════════════════════════════════════════════════╝',
         '',
-        '  NAME:       Lucas Braz',
+        '  NAME:       Lucas Moreira',
         '  CODENAME:   Full Stack Developer',
         '  LOCATION:   Brazil (Base of Operations)',
         '  STATUS:     Available for Missions',

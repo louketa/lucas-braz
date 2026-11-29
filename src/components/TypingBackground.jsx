@@ -9,7 +9,7 @@ class PortfolioController extends Controller
     public function index()
     {
         return view('welcome', [
-            'developer' => 'Lucas Braz',
+            'developer' => 'Lucas Moreira',
             'skills' => ['Laravel', 'Vue.js']
         ]);
     }

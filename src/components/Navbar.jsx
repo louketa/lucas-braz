@@ -2,8 +2,9 @@ import { useState, useEffect } from 'react';
 import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import ThemePicker from './ThemePicker';
 
-const Navbar = () => {
+const Navbar = ({ links: customLinks, logoHref = '#' }) => {
   const { translations, setLanguage, language } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -18,13 +19,14 @@ const Navbar = () => {
     }
   });
 
-  const links = [
+  const links = customLinks || [
     { name: translations.navbar.about, href: '#about' },
     { name: translations.navbar.skills, href: '#skills' },
     { name: translations.navbar.projects, href: '#projects' },
     { name: translations.navbar.experience, href: '#experience' },
     { name: translations.navbar.education, href: '#education' },
     { name: translations.navbar.contact, href: '#contact' },
+    { name: translations.navbar.threeD, href: '/3d/', highlight: true, id: 'nav-3d' },
   ];
 
   return (
@@ -40,8 +42,8 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex-shrink-0">
-            <a href="#" className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-accent-400 via-primary-400 to-emerald-500">
-              LB
+            <a href={logoHref} className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-accent-400 via-primary-400 to-emerald-500">
+              LM
             </a>
           </div>
           
@@ -50,12 +52,16 @@ const Navbar = () => {
               {links.map((link) => (
                 <a
                   key={link.name}
+                  id={link.id}
                   href={link.href}
-                  className="text-primary-200 hover:text-white hover:bg-dark-200 px-3 py-2 rounded-md text-sm font-medium transition-colors"
+                  className={link.highlight
+                    ? 'text-highlight-400 hover:text-white hover:bg-dark-200 px-3 py-2 rounded-md text-sm font-semibold transition-colors'
+                    : 'text-primary-200 hover:text-white hover:bg-dark-200 px-3 py-2 rounded-md text-sm font-medium transition-colors'}
                 >
                   {link.name}
                 </a>
               ))}
+              <ThemePicker />
               <div id="language-selector" className="flex items-center gap-2 ml-4 pl-4 border-l border-dark-100">
                 <button 
                   onClick={() => setLanguage('pt')} 
@@ -101,7 +107,8 @@ const Navbar = () => {
                 {link.name}
               </a>
             ))}
-            <div className="flex items-center gap-4 px-3 py-2 mt-2 border-t border-dark-200">
+            <div className="px-3 py-2 mt-2 border-t border-dark-200 [&_ul]:left-0 [&_ul]:right-auto"><ThemePicker /></div>
+            <div className="flex items-center gap-4 px-3 py-2 border-t border-dark-200">
               <button 
                 onClick={() => { setLanguage('pt'); setIsOpen(false); }} 
                 className={`flex items-center gap-2 px-3 py-2 rounded-md transition-colors ${language === 'pt' ? 'bg-dark-200 text-white' : 'text-primary-300'}`}
