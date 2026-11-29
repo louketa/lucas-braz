@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
+import { TerminalContext } from '../context/TerminalContext';
 import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
@@ -8,6 +9,8 @@ const Navbar = ({ links: customLinks, logoHref = '#' }) => {
   const { translations, setLanguage, language } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  // a pagina /3d/ usa este menu sem terminal
+  const terminal = useContext(TerminalContext);
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
@@ -95,7 +98,7 @@ const Navbar = ({ links: customLinks, logoHref = '#' }) => {
 
       {/* Mobile menu */}
       {isOpen && (
-        <div className="md:hidden bg-dark-500 border-b border-dark-200">
+        <div className="md:hidden bg-dark-500 border-b border-dark-200 max-h-[calc(100dvh-4rem)] overflow-y-auto">
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
             {links.map((link) => (
               <a
@@ -107,6 +110,16 @@ const Navbar = ({ links: customLinks, logoHref = '#' }) => {
                 {link.name}
               </a>
             ))}
+            {terminal && (
+              <div className="mt-2 pt-2 border-t border-dark-200">
+                <a href="#profile" onClick={() => setIsOpen(false)} className="text-primary-200 hover:text-white block px-3 py-2 rounded-md text-base font-medium">
+                  {language === 'pt' ? 'Meu perfil' : 'My profile'}
+                </a>
+                <button type="button" onClick={() => { setIsOpen(false); terminal.openTerminal(); }} className="text-primary-200 hover:text-white block w-full text-left px-3 py-2 rounded-md text-base font-mono">
+                  &gt;_ Terminal
+                </button>
+              </div>
+            )}
             <div className="px-3 py-2 mt-2 border-t border-dark-200 [&_ul]:left-0 [&_ul]:right-auto"><ThemePicker /></div>
             <div className="flex items-center gap-4 px-3 py-2 border-t border-dark-200">
               <button 

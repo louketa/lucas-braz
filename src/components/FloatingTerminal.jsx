@@ -546,7 +546,7 @@ const FloatingTerminal = () => {
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
             onClick={() => setIsTerminalOpen(true)}
-            className="fixed bottom-8 right-8 z-50 w-16 h-16 bg-gradient-to-br from-primary-500 to-accent-500 rounded-full shadow-2xl shadow-primary-500/50 flex items-center justify-center text-white font-bold text-2xl hover:shadow-primary-500/70 transition-shadow"
+            className="fixed bottom-8 right-8 z-50 w-16 h-16 bg-gradient-to-br from-primary-500 to-accent-500 rounded-full shadow-2xl shadow-primary-500/50 hidden md:flex items-center justify-center text-white font-bold text-2xl hover:shadow-primary-500/70 transition-shadow"
           >
             <TerminalIcon className="w-8 h-8" />
           </motion.button>

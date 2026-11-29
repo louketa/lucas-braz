@@ -11,7 +11,7 @@ const ProfileCard = () => {
   const Arrow = open ? ChevronDown : ChevronUp;
 
   return (
-    <aside className="fixed right-28 bottom-9 z-40 w-auto max-w-[calc(100vw-8rem)] rounded-2xl border border-primary-500/30 bg-dark-400/95 backdrop-blur shadow-2xl">
+    <aside className="hidden md:block fixed right-28 bottom-9 z-40 w-auto max-w-[calc(100vw-8rem)] rounded-2xl border border-primary-500/30 bg-dark-400/95 backdrop-blur shadow-2xl">
       {open && (
         <div className="w-72 max-w-full p-4 pb-1 text-sm">
           <p className="text-primary-200/80">{translations.hero.description}</p>

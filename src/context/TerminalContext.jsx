@@ -1,6 +1,6 @@
 import { createContext, useContext, useState } from 'react';
 
-const TerminalContext = createContext();
+export const TerminalContext = createContext();
 
 export const TerminalProvider = ({ children }) => {
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
