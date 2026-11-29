@@ -4,6 +4,7 @@ import { useT3D } from './useT3D';
 import { AutoVideo, Chapter, FadeUp, Gallery, Reveal } from './components/ui';
 import { Contact, Footer, Hero, HorizontalStrip, Loader, Marquee, Services, SocialButtons } from './components/sections';
 import DuckViewer from './components/DuckViewer';
+import ColorPicker from './components/ColorPicker';
 import Navbar from '../components/Navbar';
 import ScrollProgress from '../components/ScrollProgress';
 
@@ -32,6 +33,9 @@ const App3D = () => {
           <Reveal className="aspect-video overflow-hidden rounded-3xl ring-1 ring-primary-500/20 shadow-2xl shadow-black/60">
             <AutoVideo src={MEDIA.shotgun.video} poster={MEDIA.shotgun.poster} className="w-full h-full" label={t.shotgun.video} />
           </Reveal>
+          <div className="mt-5">
+            <ColorPicker />
+          </div>
           <FadeUp className="mt-8 grid grid-cols-3 gap-4 sm:gap-8 max-w-3xl">
             {t.shotgun.stats.map(([v, l]) => (
               <div key={l}>
@@ -100,8 +104,6 @@ const App3D = () => {
         </Chapter>
 
         <Services />
-        <Contact />
-
         <Chapter id="monza" n="05" kicker={t.monza.kicker} title={t.monza.title} desc={t.monza.desc}
           tags={['Blender', 'Cycles', 'HDRI', 'Animação de câmera']}>
           <Reveal className="aspect-video overflow-hidden rounded-3xl">
@@ -109,6 +111,8 @@ const App3D = () => {
           </Reveal>
           <Gallery group="monza" items={zip(MEDIA.monza.gallery, t.monza.gallery)} className="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5" itemClass="aspect-[16/10]" />
         </Chapter>
+
+        <Contact />
       </main>
       <Footer />
     </div>

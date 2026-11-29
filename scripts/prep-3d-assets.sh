@@ -18,6 +18,8 @@ poster() { ffmpeg -loglevel error -y -ss "$3" -i "$1" -frames:v 1 -vf "scale='mi
 
 S="$SRC/05_Royal_Enfield_Shotgun650"
 for f in "$S"/renders/*.png; do img "$f" "$OUT/shotgun/$(basename "${f%.png}").webp" 2000; done
+mkdir -p "$OUT/shotgun/cores"
+for f in "$S"/renders/cores/*.png; do img "$f" "$OUT/shotgun/cores/$(basename "${f%.png}").webp" 1800; done
 vid "$S/videos/shotgun650_orbita_1080p.mp4" "$OUT/shotgun/shotgun_orbit.mp4" 1080 27 -an
 poster "$OUT/shotgun/shotgun_orbit.mp4" "$OUT/shotgun/shotgun_orbit.webp" 0
 

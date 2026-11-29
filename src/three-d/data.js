@@ -31,6 +31,12 @@ export const MEDIA = {
     video: '/3d/shotgun/shotgun_orbit.mp4',
     poster: s('shotgun_orbit'),
     gallery: ['shotgun650_hero', 'shotgun650_lateral', 'shotgun650_tras34', 'shotgun650_motor'].map(s),
+    // pinturas do seletor (render real de cada uma); hex/gloss so desenham a bolinha
+    colors: [
+      ['azul_plasma', '#1747b8', 0.55], ['branco_stencil', '#e9e7e1', 0.7], ['verde_drill', '#4b5530', 0.15],
+      ['cinza_sheetmetal', '#6f7173', 0.35], ['vermelho_cereja', '#9c0a14', 0.55], ['preto_fosco', '#1a1a1a', 0.1],
+      ['verde_ingles', '#0f4a2a', 0.5], ['laranja_queimado', '#c8540c', 0.55],
+    ].map(([id, hex, gloss]) => ({ id, hex, gloss, src: `/3d/shotgun/cores/cor_${id}.webp` })),
   },
   monza: {
     video: '/3d/monza/monza_rua.mp4',
@@ -82,6 +88,8 @@ export const T3D = {
       desc: 'Modelada no Blender, peça por peça, a partir das medidas reais: entre-eixos de 1465 mm, cáster de 25,3°, rodas 18/17 e uma corrente com 112 elos de verdade. Renderizada em Cycles numa praça de Canary Wharf, em Londres, com a cidade refletida no cromo e na pintura.',
       video: 'Volta de 360° em torno da Shotgun 650',
       gallery: ['Frente três quartos', 'Perfil', 'Traseira três quartos', 'Close do motor bicilíndrico'],
+      pick: 'Escolha a cor',
+      colors: ['Azul Plasma', 'Branco Stencil', 'Verde Drill', 'Cinza Sheetmetal', 'Vermelho Cereja', 'Preto Fosco', 'Verde Inglês', 'Laranja Queimado'],
       stats: [['112', 'elos na corrente'], ['1465 mm', 'entre-eixos real'], ['100%', 'feita em código']],
     },
     pato: {
@@ -167,6 +175,8 @@ export const T3D = {
       desc: 'Modeled in Blender, part by part, from the real dimensions: 1465 mm wheelbase, 25.3° rake, 18/17 wheels and a chain with 112 real links. Rendered in Cycles on a plaza in Canary Wharf, London, with the city reflected in the chrome and the paint.',
       video: '360° turn around the Shotgun 650',
       gallery: ['Front three quarters', 'Profile', 'Rear three quarters', 'Twin-cylinder engine close-up'],
+      pick: 'Pick a color',
+      colors: ['Plasma Blue', 'Stencil White', 'Drill Green', 'Sheetmetal Grey', 'Cherry Red', 'Matte Black', 'British Green', 'Burnt Orange'],
       stats: [['112', 'chain links'], ['1465 mm', 'real wheelbase'], ['100%', 'built in code']],
     },
     pato: {
