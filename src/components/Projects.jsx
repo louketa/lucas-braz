@@ -3,6 +3,7 @@ import { useLanguage } from '../context/LanguageContext';
 import RegolithShowcase from './projects/RegolithShowcase';
 import ReelsShowcase from './projects/ReelsShowcase';
 import FacilitaShowcase from './projects/FacilitaShowcase';
+import CaliopeShowcase from './projects/CaliopeShowcase';
 import Lab from './projects/Lab';
 
 const Projects = () => {
@@ -23,6 +24,7 @@ const Projects = () => {
         <RegolithShowcase />
         <ReelsShowcase />
         <FacilitaShowcase />
+        <CaliopeShowcase />
       </div>
 
       <div className="mt-24">

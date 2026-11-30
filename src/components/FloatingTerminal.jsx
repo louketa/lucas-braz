@@ -360,6 +360,7 @@ const FloatingTerminal = () => {
         pt ? 'regolith   painel em Rust: TUI + GUI no mesmo núcleo' : 'regolith   Rust dashboard: TUI + GUI on one core',
         pt ? 're-motion   fábrica de reels por código (Remotion)' : 're-motion   reels factory as code (Remotion)',
         pt ? 'facilita    vitrine de ofertas + bots (Laravel/Vue)' : 'facilita    deals storefront + bots (Laravel/Vue)',
+        pt ? 'caliope     autopublicação de textos curtos (Laravel/React)' : 'caliope     short-writing self-publishing (Laravel/React)',
         pt ? '→ abrindo a seção de projetos...' : '→ opening the projects section...',
       ].forEach((text) => newHistory.push({ type: 'output', text }));
       setTerminalHistory(newHistory);

@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Check } from 'lucide-react';
 
-// Moldura padrão dos três projetos em destaque: texto de um lado, "visual" do outro.
+// Moldura padrão dos projetos em destaque: texto de um lado, "visual" do outro.
 const Showcase = ({ id, index, tag, title, tagline, desc, points, links, stack, visual, visualBelow = false, reverse = false }) => (
   <motion.article
     id={id}
