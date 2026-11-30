@@ -21,7 +21,8 @@ const BackgroundAnimation = () => {
 
   useEffect(() => {
     // Generate random elements
-    const count = 30; // Increased count for more density
+    // celular tem pouca memoria de GPU: menos camadas animadas evitam a tela piscando
+    const count = window.innerWidth < 768 ? 8 : 30;
     const newElements = Array.from({ length: count }).map((_, i) => ({
       id: i,
       text: floatingItems[Math.floor(Math.random() * floatingItems.length)],
@@ -87,7 +88,7 @@ const BackgroundAnimation = () => {
           repeat: Infinity,
           ease: "easeInOut"
         }}
-        className="absolute top-1/4 left-1/4 w-96 h-96 bg-accent-500/10 rounded-full blur-[100px]"
+        className="hidden md:block absolute top-1/4 left-1/4 w-96 h-96 bg-accent-500/10 rounded-full blur-[100px]"
       />
       <motion.div
         animate={{
@@ -100,7 +101,7 @@ const BackgroundAnimation = () => {
           ease: "easeInOut",
           delay: 2
         }}
-        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary-600/10 rounded-full blur-[100px]"
+        className="hidden md:block absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary-600/10 rounded-full blur-[100px]"
       />
       <motion.div
         animate={{
@@ -113,7 +114,7 @@ const BackgroundAnimation = () => {
           ease: "easeInOut",
           delay: 4
         }}
-        className="absolute top-1/2 right-1/3 w-80 h-80 bg-highlight-500/10 rounded-full blur-[100px]"
+        className="hidden md:block absolute top-1/2 right-1/3 w-80 h-80 bg-highlight-500/10 rounded-full blur-[100px]"
       />
     </div>
   );
