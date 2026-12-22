@@ -62,7 +62,7 @@ const Skills = () => {
     {
       title: translations.skills.categories.devops,
       icon: Terminal,
-      skills: ["Docker", "Kubernetes", "Git Actions"]
+      skills: ["Google Cloud (GCP)", "AWS (EC2, S3, Lambda, RDS)", "Docker", "Kubernetes", "Git Actions"]
     },
     {
       title: translations.skills.categories.design,

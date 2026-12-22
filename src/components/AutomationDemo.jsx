@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
-import { useInView } from 'framer-motion';
-import { ArrowLeft, Camera, CheckCheck, FileSpreadsheet, Mail, Mic, MoreVertical, Paperclip, Phone, Smile, Video, Send } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion, useInView } from 'framer-motion';
+import { ArrowLeft, Camera, CheckCheck, ChevronLeft, ChevronRight, FileSpreadsheet, Mail, Mic, MoreVertical, Paperclip, Phone, Smile, Video, Send } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+
+const MotionDiv = motion.div;
 
 // Cores fixas (WhatsApp / Excel): a demo nao segue o tema do site
 const copy = {
@@ -38,6 +40,17 @@ const copy = {
     },
     cta: 'Quero isso no meu negócio',
     msg: 'Oi Lucas! Vi a demonstração no site e quero uma automação no meu negócio.',
+    lead: {
+      title: 'Seu próximo cliente vira oportunidade na hora',
+      sub: 'A pessoa pede um orçamento no site. O lead entra no CRM, sua equipe recebe um aviso e o cliente recebe a confirmação automaticamente.',
+      formTitle: 'Pedido de orçamento', nameLabel: 'Nome', serviceLabel: 'Serviço', dateLabel: 'Quando?',
+      name: 'Ana Souza', service: 'Instalação de ar-condicionado', date: 'Próxima semana', submit: 'Enviar pedido', sent: 'Pedido enviado!',
+      board: 'CRM de oportunidades', stage: 'Novos pedidos', leadTitle: 'Instalação residencial', leadStatus: 'Lead criado automaticamente',
+      emailTitle: 'Confirmação enviada', emailSubject: 'Recebemos seu pedido de orçamento',
+      emailPreview: 'Oi, Ana! Recebemos seu pedido. Em breve nossa equipe fala com você.',
+      cta: 'Quero automatizar meus pedidos',
+      msg: 'Oi Lucas! Vi a demonstração de captação de orçamentos e quero automatizar os pedidos do meu negócio.',
+    },
   },
   en: {
     title: 'Your WhatsApp takes the order while you work',
@@ -72,6 +85,17 @@ const copy = {
     },
     cta: 'I want this for my business',
     msg: 'Hi Lucas! I saw the demo on your site and I want an automation for my business.',
+    lead: {
+      title: 'Turn every inquiry into a new opportunity',
+      sub: 'A customer requests a quote on your website. The lead is added to your CRM, your team gets notified, and the customer receives an automatic confirmation.',
+      formTitle: 'Request a quote', nameLabel: 'Name', serviceLabel: 'Service', dateLabel: 'When?',
+      name: 'Ana Souza', service: 'Home air conditioner installation', date: 'Next week', submit: 'Send request', sent: 'Request sent!',
+      board: 'Sales CRM', stage: 'New requests', leadTitle: 'Home installation', leadStatus: 'Lead added automatically',
+      emailTitle: 'Confirmation sent', emailSubject: 'We received your quote request',
+      emailPreview: 'Hi, Ana! We received your request. Our team will be in touch soon.',
+      cta: 'Automate my requests',
+      msg: 'Hi Lucas! I saw the quote request demo and want to automate inquiries for my business.',
+    },
   },
 };
 
@@ -98,26 +122,105 @@ const Dots = ({ t }) => (
   </div>
 );
 
+const LeadAutomationDemo = ({ c, t }) => {
+  const submitted = t >= 2200;
+  const added = t >= 4300;
+  const notified = t >= 6800;
+
+  return (
+    <div className="grid lg:grid-cols-2 gap-6 items-start w-full">
+      <div className="rounded-2xl overflow-hidden bg-white text-slate-800 shadow-2xl border border-white/10">
+        <div className="flex items-center gap-2 px-5 py-3 bg-slate-100 border-b border-slate-200 text-sm">
+          <span className="w-3 h-3 rounded-full bg-red-400" />
+          <span className="w-3 h-3 rounded-full bg-yellow-400" />
+          <span className="w-3 h-3 rounded-full bg-green-400" />
+          <span className="ml-3 text-slate-500">seusite.com/orcamento</span>
+        </div>
+        <div className="p-6 sm:p-8">
+          <h3 className="text-xl font-bold mb-6">{c.formTitle}</h3>
+          <div className="space-y-4 text-sm">
+            {[[c.nameLabel, c.name], [c.serviceLabel, c.service], [c.dateLabel, c.date]].map(([label, value]) => (
+              <div key={label}>
+                <p className="text-slate-500 mb-1">{label}</p>
+                <div className="rounded-lg border border-slate-300 px-3 py-2.5 bg-slate-50">{value}</div>
+              </div>
+            ))}
+            <div className={`rounded-lg px-4 py-3 text-center font-semibold transition-colors duration-500 ${submitted ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-600 text-white'}`}>
+              {submitted ? `✓ ${c.sent}` : c.submit}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="space-y-5">
+        <div className="rounded-2xl overflow-hidden bg-white text-slate-800 shadow-2xl">
+          <div className="flex items-center justify-between gap-3 px-5 py-3 bg-indigo-700 text-white">
+            <span className="font-semibold">{c.board}</span>
+            <span className="text-xs px-2 py-1 rounded-full bg-white/15">CRM</span>
+          </div>
+          <div className="p-4 sm:p-5 bg-slate-50 min-h-48">
+            <p className="text-xs uppercase tracking-wider text-slate-500 font-semibold mb-3">{c.stage}</p>
+            <div className={`rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-700 ${added ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-35'}`}>
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="font-semibold">{c.leadTitle}</p>
+                  <p className="text-sm text-slate-500 mt-1">{c.name} · {c.service}</p>
+                </div>
+                <span className="w-9 h-9 shrink-0 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">{c.name[0]}</span>
+              </div>
+              <p className={`mt-4 text-xs font-medium transition-colors ${added ? 'text-emerald-700' : 'text-slate-400'}`}>
+                {added ? `✓ ${c.leadStatus}` : c.stage}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className={`rounded-2xl overflow-hidden bg-white text-slate-700 shadow-2xl transition-all duration-700 ${notified ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-40'}`}>
+          <div className="flex items-center gap-2 px-5 py-3 bg-slate-100 border-b border-slate-200 text-sm font-semibold">
+            <Mail className="w-4 h-4 text-red-500" /> {c.emailTitle}
+            {notified && <span className="ml-auto text-xs text-emerald-700">✓</span>}
+          </div>
+          <div className="p-5">
+            <p className="font-semibold text-sm">{c.emailSubject}</p>
+            <p className="text-sm text-slate-500 mt-2">{c.emailPreview}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const AutomationDemo = () => {
   const { language } = useLanguage();
   const c = copy[language] || copy.pt;
   const ref = useRef(null);
   const inView = useInView(ref, { amount: 0.25 });
-  const [t, setT] = useState(0);
+  const [carousel, setCarousel] = useState({ index: 0, elapsed: 0 });
+  const activeIndex = carousel.index;
+  const t = carousel.elapsed;
 
   const timeline = buildTimeline(c.chat);
   const sheetStart = timeline[timeline.length - 1].sent + 300;
   const sheetChars = c.row.join('').length;
   const sheetEnd = sheetStart + sheetChars * CHAR_MS;
   const mailAt = sheetEnd + 900;
-  const loop = mailAt + 5000;
+  const loop = mailAt + 2200;
+  const durations = useMemo(() => [loop, 10500], [loop]);
+  const activeSlide = activeIndex === 0 ? c : c.lead;
 
-  // so anima com a secao na tela, para o visitante ver desde o comeco
+  // Cada exemplo fica visível até sua animação terminar e a pequena pausa final passar.
   useEffect(() => {
     if (!inView) return undefined;
-    const id = setInterval(() => setT((v) => (v + TICK) % loop), TICK);
+    const id = setInterval(() => {
+      setCarousel((current) => {
+        const duration = durations[current.index];
+        return current.elapsed + TICK >= duration
+          ? { index: (current.index + 1) % durations.length, elapsed: 0 }
+          : { ...current, elapsed: current.elapsed + TICK };
+      });
+    }, TICK);
     return () => clearInterval(id);
-  }, [inView, loop]);
+  }, [inView, durations]);
 
   const sent = timeline.filter((m) => t >= m.sent);
   const current = timeline.find((m) => t >= m.start && t < m.sent);
@@ -132,15 +235,26 @@ const AutomationDemo = () => {
   const status = t < sheetStart ? c.waiting : t < sheetEnd ? c.filling : `✔ ${c.saved}`;
   const newRow = c.rows.length + 2;
   const mailed = t >= mailAt;
+  const setSlide = (index) => setCarousel({ index, elapsed: 0 });
 
   return (
     <section id="automation" className="min-h-screen pt-20 pb-24 px-6" ref={ref}>
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-6">
-          <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">{c.title}</h1>
-          <p className="text-gray-300 max-w-2xl mx-auto">{c.sub}</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-2">{activeSlide.title}</h2>
+          <p className="text-gray-300 max-w-2xl mx-auto">{activeSlide.sub}</p>
         </div>
 
+        <AnimatePresence mode="wait" initial={false}>
+        <MotionDiv
+          key={activeIndex}
+          initial={{ opacity: 0, x: 32 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: -32 }}
+          transition={{ duration: 0.3 }}
+          className="w-full"
+        >
+        {activeIndex === 0 ? (
         <div className="grid lg:grid-cols-[340px_1fr] gap-10 items-center justify-items-center">
           {/* celular */}
           <div className="w-full max-w-[340px] rounded-[2.75rem] bg-black p-[10px] border border-gray-700 shadow-2xl">
@@ -267,14 +381,40 @@ const AutomationDemo = () => {
                 </div>
               ))}
             </div>
-            <a
-              href={`https://wa.me/5511965189569?text=${encodeURIComponent(c.msg)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-center px-6 py-3 bg-[#25d366] hover:bg-[#1ebe5a] text-[#0b141a] rounded-full font-semibold transition-colors"
-            >
-              {c.cta}
-            </a>
+          </div>
+        </div>
+        ) : (
+          <LeadAutomationDemo c={c.lead} t={t} />
+        )}
+        </MotionDiv>
+        </AnimatePresence>
+
+        <a
+          href={`https://wa.me/5511965189569?text=${encodeURIComponent(activeSlide.msg)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block max-w-xl mx-auto mt-6 text-center px-6 py-3 bg-[#25d366] hover:bg-[#1ebe5a] text-[#0b141a] rounded-full font-semibold transition-colors"
+        >
+          {activeSlide.cta}
+        </a>
+
+        <div className="max-w-xl mx-auto mt-5">
+          <div className="h-1 rounded-full bg-white/10 overflow-hidden" aria-hidden="true">
+            <div className="h-full bg-primary-400 transition-[width] duration-100" style={{ width: `${Math.min(100, (t / durations[activeIndex]) * 100)}%` }} />
+          </div>
+          <div className="mt-3 flex items-center justify-between gap-4 text-sm text-gray-400">
+            <span>{activeIndex + 1} / {durations.length}</span>
+            <div className="flex items-center gap-2">
+              <button type="button" onClick={() => setSlide((activeIndex + durations.length - 1) % durations.length)} aria-label={`Previous: ${activeSlide.title}`} className="rounded-full border border-white/15 p-2 hover:border-primary-400 hover:text-white transition-colors">
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              {durations.map((_, index) => (
+                <button key={index} type="button" onClick={() => setSlide(index)} aria-label={`Show demo ${index + 1}: ${index === 0 ? c.title : c.lead.title}`} aria-pressed={activeIndex === index} className={`h-2.5 rounded-full transition-all ${activeIndex === index ? 'w-7 bg-primary-400' : 'w-2.5 bg-white/30 hover:bg-white/60'}`} />
+              ))}
+              <button type="button" onClick={() => setSlide((activeIndex + 1) % durations.length)} aria-label={`Next: ${activeSlide.title}`} className="rounded-full border border-white/15 p-2 hover:border-primary-400 hover:text-white transition-colors">
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
           </div>
         </div>
       </div>
